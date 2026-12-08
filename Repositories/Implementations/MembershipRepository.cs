@@ -19,7 +19,11 @@ namespace FitnessClubApp.Repositories.Implementations
         public IEnumerable<Membership> ReadMemberships()
         {
             _logger.Information("Чтение списка оформленных абонементов");
-            return _context.Memberships.AsNoTracking().ToList();
+            return _context.Memberships
+                .AsNoTracking()
+                .Include(m => m.Client)
+                .Include(m => m.MembershipType)
+                .ToList();
         }
 
         public void CreateMembership(Membership membership)

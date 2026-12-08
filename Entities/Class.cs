@@ -23,6 +23,7 @@ namespace FitnessClubApp.Entities
         public List<ClientClass> ClientClasses { get; internal set; } = new();
 
         public Class() { }
+        public override string ToString() => $"{Zone} (Тренер: {Trainer?.FullName})";
 
         public static Class CreateEntity(int id, int maxParticipants, int trainerId, ClubZone zone) =>
             new() { Id = id, MaxParticipants = maxParticipants, TrainerId = trainerId, Zone = zone };

@@ -23,6 +23,7 @@ namespace FitnessClubApp.Entities
         public List<Membership> Memberships { get; internal set; } = new();
 
         public MembershipType() { }
+        public override string ToString() => Name;
 
         public static MembershipType CreateEntity(int id, string name, decimal price, MembershipPeriod period, ClubZone availableZones) =>
             new() { Id = id, Name = name ?? string.Empty, Price = price, Period = period, AvailableZones = availableZones };

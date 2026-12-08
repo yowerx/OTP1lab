@@ -19,7 +19,12 @@ namespace FitnessClubApp.Repositories.Implementations
         public IEnumerable<Visit> ReadVisits()
         {
             _logger.Information("Чтение списка посещений");
-            return _context.Visits.AsNoTracking().ToList();
+            return _context.Visits
+                .AsNoTracking()
+                .Include(m => m.Client)
+                .Include(m => m.Class)
+                .Include(m => m.Trainer)
+                .ToList();
         }
 
         public void CreateVisit(Visit visit)

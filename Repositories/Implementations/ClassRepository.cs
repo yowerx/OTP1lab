@@ -19,7 +19,10 @@ namespace FitnessClubApp.Repositories.Implementations
         public IEnumerable<Class> ReadClasses()
         {
             _logger.Information("Чтение списка занятий");
-            return _context.Classes.AsNoTracking().ToList();
+            return _context.Classes
+                .AsNoTracking()
+                .Include(m => m.Trainer)
+                .ToList();
         }
 
         public Class ReadClassById(int id)

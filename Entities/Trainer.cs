@@ -17,6 +17,7 @@ namespace FitnessClubApp.Entities
         public List<Visit> Visits { get; internal set; } = new();
 
         public Trainer() { }
+        public override string ToString() => FullName;
 
         public static Trainer CreateEntity(int id, string fullName) =>
             new() { Id = id, FullName = fullName ?? string.Empty };

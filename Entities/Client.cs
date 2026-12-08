@@ -18,6 +18,7 @@ namespace FitnessClubApp.Entities
         public List<ClientClass> ClientClasses { get; internal set; } = new();
 
         public Client() { }
+        public override string ToString() => FullName;
 
         public static Client CreateEntity(int id, string fullName) =>
             new() { Id = id, FullName = fullName ?? string.Empty };
