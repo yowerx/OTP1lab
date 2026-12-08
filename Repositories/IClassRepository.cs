@@ -9,5 +9,6 @@ namespace FitnessClubApp.Repositories
         void CreateClass(Class fitnessClass);
         void UpdateClass(Class fitnessClass);
         void DeleteClass(int id);
+        void EnrollClientsToClass(int classId, IEnumerable<int> clientIds);
     }
 }

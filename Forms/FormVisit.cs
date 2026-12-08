@@ -10,6 +10,7 @@ namespace FitnessClubApp.Forms
         private readonly IMembershipRepository _membershipRepository;
         private readonly IClassRepository _classRepository;
 
+
         public FormVisit(IVisitRepository visitRepository, IClientRepository clientRepository, IMembershipRepository membershipRepository, IClassRepository classRepository)
         {
             InitializeComponent();
@@ -51,6 +52,9 @@ namespace FitnessClubApp.Forms
                 MessageBox.Show("Выберите занятие", "Ошибка", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
+
+            int classId = Convert.ToInt32(comboBoxClass.SelectedValue);
+            int trainerId = _classRepository.ReadClassById(classId).TrainerId;
 
             var entity = Visit.CreateOperation(
                 0,

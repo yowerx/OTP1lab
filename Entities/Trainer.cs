@@ -1,17 +1,25 @@
-﻿namespace FitnessClubApp.Entities
+﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace FitnessClubApp.Entities
 {
+    [Table("Trainers")]
     public class Trainer
     {
-        public int Id { get; private set; }
-        public string FullName { get; private set; } = string.Empty;
+        [Key]
+        public int Id { get; internal set; }
 
-        public static Trainer CreateEntity(int id, string fullName)
-        {
-            return new Trainer
-            {
-                Id = id,
-                FullName = fullName ?? string.Empty
-            };
-        }
+        [Required]
+        [MaxLength(150)]
+        public string FullName { get; internal set; } = string.Empty;
+
+        public List<Class> Classes { get; internal set; } = new();
+        public List<Visit> Visits { get; internal set; } = new();
+
+        public Trainer() { }
+        public override string ToString() => FullName;
+
+        public static Trainer CreateEntity(int id, string fullName) =>
+            new() { Id = id, FullName = fullName ?? string.Empty };
     }
 }
