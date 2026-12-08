@@ -3,6 +3,7 @@ using Unity;
 
 namespace FitnessClubApp.Forms
 {
+
     public partial class FormClients : Form
     {
         private readonly IUnityContainer _container;
@@ -30,6 +31,8 @@ namespace FitnessClubApp.Forms
             id = Convert.ToInt32(dataGridViewData.SelectedRows[0].Cells["Id"].Value);
             return true;
         }
+
+
 
         private void buttonAdd_Click(object sender, EventArgs e)
         {

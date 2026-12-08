@@ -1,25 +1,30 @@
-﻿using FitnessClubApp.Enums;
+﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
+using FitnessClubApp.Enums;
 
 namespace FitnessClubApp.Entities
 {
+    [Table("MembershipTypes")]
     public class MembershipType
     {
-        public int Id { get; private set; }
-        public string Name { get; private set; } = string.Empty;
-        public decimal Price { get; private set; }
-        public MembershipPeriod Period { get; private set; }
-        public ClubZone AvailableZones { get; private set; }
+        [Key]
+        public int Id { get; internal set; }
 
-        public static MembershipType CreateEntity(int id, string name, decimal price, MembershipPeriod period, ClubZone availableZones)
-        {
-            return new MembershipType
-            {
-                Id = id,
-                Name = name ?? string.Empty,
-                Price = price,
-                Period = period,
-                AvailableZones = availableZones
-            };
-        }
+        [Required]
+        [MaxLength(100)]
+        public string Name { get; internal set; } = string.Empty;
+
+        [Column(TypeName = "numeric(10,2)")]
+        public decimal Price { get; internal set; }
+
+        public MembershipPeriod Period { get; internal set; }
+        public ClubZone AvailableZones { get; internal set; }
+
+        public List<Membership> Memberships { get; internal set; } = new();
+
+        public MembershipType() { }
+
+        public static MembershipType CreateEntity(int id, string name, decimal price, MembershipPeriod period, ClubZone availableZones) =>
+            new() { Id = id, Name = name ?? string.Empty, Price = price, Period = period, AvailableZones = availableZones };
     }
 }
