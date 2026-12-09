@@ -26,7 +26,6 @@ namespace FitnessClubApp.Data
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            // Один-ко-многим: Trainer -> Class
             modelBuilder.Entity<Class>(b =>
             {
                 b.HasKey(x => x.Id);
@@ -36,7 +35,6 @@ namespace FitnessClubApp.Data
                     .OnDelete(DeleteBehavior.Restrict);
             });
 
-            // Один-ко-многим: Client -> Membership и MembershipType -> Membership
             modelBuilder.Entity<Membership>(b =>
             {
                 b.HasKey(x => x.Id);
@@ -51,7 +49,6 @@ namespace FitnessClubApp.Data
                     .OnDelete(DeleteBehavior.Restrict);
             });
 
-            // Один-ко-многим: Visit -> Membership, Class, Client, Trainer
             modelBuilder.Entity<Visit>(b =>
             {
                 b.HasKey(x => x.Id);
@@ -76,7 +73,6 @@ namespace FitnessClubApp.Data
                     .OnDelete(DeleteBehavior.Restrict);
             });
 
-            // Многие-ко-многим: Client <-> Class через промежуточную таблицу ClientClass
             modelBuilder.Entity<ClientClass>(b =>
             {
                 b.HasKey(x => x.Id);

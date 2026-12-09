@@ -35,7 +35,7 @@ namespace FitnessClubApp.Forms
                 return;
             }
 
-            var entity = Client.CreateEntity(_id ?? 0, textBoxFullName.Text.Trim());
+            var entity = Client.CreateEntity(_id ?? 0, textBoxFullName.Text.Trim(), 0);
             if (_id.HasValue) _clientRepository.UpdateClient(entity);
             else _clientRepository.CreateClient(entity);
 
