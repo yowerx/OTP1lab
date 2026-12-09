@@ -1,11 +1,13 @@
 ﻿using FitnessClubApp.Data;
 using FitnessClubApp.Forms;
+using FitnessClubApp.Reports.Services;
 using FitnessClubApp.Repositories;
 using FitnessClubApp.Repositories.Implementations;
 using Microsoft.Extensions.Configuration;
 using Serilog;
 using Unity;
 using Unity.Lifetime;
+using PdfSharp.Fonts;
 
 namespace FitnessClubApp
 {
@@ -27,6 +29,7 @@ namespace FitnessClubApp
             {
                 Log.Information("Запуск приложения FitnessClubApp");
                 ApplicationConfiguration.Initialize();
+                GlobalFontSettings.UseWindowsFontsUnderWindows = true;
                 Application.Run(CreateContainer().Resolve<FormMain>());
             }
             catch (Exception ex)
@@ -52,7 +55,15 @@ namespace FitnessClubApp
             container.RegisterType<IClassRepository, ClassRepository>(new TransientLifetimeManager());
             container.RegisterType<IMembershipRepository, MembershipRepository>(new TransientLifetimeManager());
             container.RegisterType<IVisitRepository, VisitRepository>(new TransientLifetimeManager());
-            return container;
+
+			container.RegisterType<ReferenceWordReportService>(new TransientLifetimeManager());
+			container.RegisterType<OperationsExcelReportService>(new TransientLifetimeManager());
+			container.RegisterType<VisitsPiePdfReportService>(new TransientLifetimeManager());
+
+			container.RegisterType<FormReportWord>(new TransientLifetimeManager());
+			container.RegisterType<FormReportExcel>(new TransientLifetimeManager());
+			container.RegisterType<FormReportPdf>(new TransientLifetimeManager());
+			return container;
         }
     }
 }
